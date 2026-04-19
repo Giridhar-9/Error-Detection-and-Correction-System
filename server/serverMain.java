@@ -12,6 +12,7 @@ public class serverMain {
         try {
             ServerSocket serverSocket = new ServerSocket(constants.PORT);
             System.out.println("Server started on port " + constants.PORT);
+            System.out.println("Waiting for client...");
 
             while (true) {
                 Socket clientSocket = serverSocket.accept();

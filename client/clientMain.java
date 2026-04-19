@@ -21,29 +21,31 @@ public class clientMain {
             ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
             ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
             while (true) {
-                // 1. Take input
-                System.out.print("Enter binary data: ");
-                String data = sc.nextLine();
-
-                if (!isBinary(data)) {
-                    System.out.println("Invalid input! Only binary data allowed.");
-                    sc.close();
-                    continue;
-                }
                 // 2. Choose protocol
-                System.out.println("Choose Protocol:");
+                System.out.println("\nChoose Protocol:");
                 System.out.println("1. Parity Check");
                 System.out.println("2. Checksum");
                 System.out.println("3. CRC");
                 System.out.println("4. Hamming Code");
                 System.out.println("5. Exit");
-
+                
                 int choice = sc.nextInt();
+                sc.nextLine();
                 if (choice == 5) {
                     System.out.println("Exiting server.....");
                     dataPacket packet = new dataPacket(0);
                     out.writeObject(packet);
                     break;
+                }
+                
+                // 1. Take input
+
+                System.out.print("Enter binary data: ");
+                String data = sc.nextLine();
+
+                if (!isBinary(data)) {
+                    System.out.println("Invalid input! Only binary data allowed.");
+                    continue;
                 }
 
                 errorProtocol protocol = getProtocol(choice);
@@ -90,6 +92,9 @@ public class clientMain {
             sc.close();
         } catch (Exception e) {
             e.printStackTrace();
+        }
+        finally {
+            sc.close();
         }
     }
 
